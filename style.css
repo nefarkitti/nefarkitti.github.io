@@ -1,58 +1,158 @@
+:root {
+
+    --main-width: 850px;
+
+}
 
 body {
     margin: 0;
-    background: rgb(218, 218, 218);
-}
+    width: 100vw;
+    height: 100dvh;
 
-img {
-    image-rendering: pixelated;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 * {
-    font-family: monospace;
+    font-family: "MS PGothic";
+    font-size: 16px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin: 0;
+}
+
+.nav-container {
+
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+
+    background: #ffd9e6;
+    background: linear-gradient(0deg, rgba(255, 217, 230, 1) 0%, rgba(255, 174, 201, 1) 50%, rgba(255, 217, 230, 1) 100%);
+
+    box-sizing: border-box;
+    border: 1px solid black;
+    box-shadow: inset 0px 0px 4px white;
+
+    nav {
+        width: var(--main-width);
+        display: flex;
+
+        a {
+            padding: 5px;
+            flex-grow: 1;
+            text-align: center;
+
+            background: #ffd9e6;
+            background: linear-gradient(0deg, rgba(255, 217, 230, 1) 0%, rgba(255, 207, 223, 1) 2%, rgba(255, 174, 201, 1) 42%, rgba(255, 222, 231, 1) 100%);
+
+            box-shadow: inset -1px -1px #0a0a0a45, inset 1px 1px #ffffff45, inset -2px -2px #80808045, inset 2px 2px #dfdfdf45;
+
+            text-decoration: none;
+            color: black;
+        }
+    }
+
 }
 
 main {
-    width: 100vw;
-    height: 100dvh;
+    width: var(--main-width);
+    min-height: 100%;
+    padding: 5px;
     box-sizing: border-box;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
 }
 
-pre {
-    margin: 0;
-    font-size: 13px;
-    width: fit-content;
-    transform: translateX(200px) translateY(-25px);
-    z-index: 0;
-    user-select: none;
+.notif {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+    background: rgb(242, 242, 242);
+    border: 1px solid rgb(0, 0, 0);
+    display: flex;
+
+    p {
+        width: 100%;
+    }
 }
 
-.btns {
-    position: absolute;
+.notif.warning {
+    background: rgb(238, 232, 170);
+    border: 1px solid rgb(255, 215, 0);
+}
+
+hr {
+    border: none;
+    border-top: 1px dashed black;
+}
+
+.split {
     display: flex;
-    top: 0;
-    margin: 2px;
-    gap: 2px;
+
+    .content {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .side {
+        width: 25%;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+    }
+}
+
+.window {
+    box-sizing: border-box;
+    .window-head {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px;
+        background: #ffd9e6;
+        background: linear-gradient(0deg, rgba(255, 217, 230, 1) 0%, rgba(255, 207, 223, 1) 2%, rgba(255, 174, 201, 1) 42%, rgba(255, 222, 231, 1) 100%);
+        border: 1px solid black;
+        border-bottom: none;
+        box-shadow: inset 0px 0px 1px black;
+        box-sizing: border-box;
+        b {
+            width: 100%;
+            text-align: right;
+        }
+    }
+    .window-content {
+        border: 1px solid black;
+        border-top: none;
+        padding: 5px;
+        box-sizing: border-box;
+    }
+}
+
+#btns {
+    display: flex;
     flex-wrap: wrap;
-    z-index: 999;
+    gap: 2px;
+    img {
+        image-rendering: pixelated;
+    }
 }
 
-.comment {
-    position: absolute;
-    background: white;
-    padding: 5px 10px;
-    user-select: none;
-    left: 20px;
-    bottom: 20px;
-    box-shadow: inset 0px 0px 1px black;
-    border: 1px solid lightgray;
-    z-index: 2;
-}
+@media screen and (max-width: 850px) {
+    /* i cant use var() for these ??? */
 
-a {
-    color: rgb(255, 83, 112);
-    font-weight: 900;
+    nav {
+        width: 100%;
+    }
+
+    main {
+        width: 100%;
+    }
+
 }
